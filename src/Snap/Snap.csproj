@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>snap</AssemblyName>
+    <RootNamespace>DalamudSnap</RootNamespace>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- For System.Drawing, which reads and writes the pictures. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;WFO0003</NoWarn>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+  <!-- Never copied: the run loads them from the launcher's folder, so it always draws with the Dalamud installed now. -->
+  <ItemGroup>
+    <Reference Include="Dalamud" HintPath="$(DALAMUD_HOME)\Dalamud.dll" Private="false" />
+    <Reference Include="Dalamud.Common" HintPath="$(DALAMUD_HOME)\Dalamud.Common.dll" Private="false" />
+    <Reference Include="Dalamud.Bindings.ImGui" HintPath="$(DALAMUD_HOME)\Dalamud.Bindings.ImGui.dll" Private="false" />
+    <Reference Include="Lumina" HintPath="$(DALAMUD_HOME)\Lumina.dll" Private="false" />
+    <Reference Include="Lumina.Excel" HintPath="$(DALAMUD_HOME)\Lumina.Excel.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(DALAMUD_HOME)\Newtonsoft.Json.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.Numerics" />
+  </ItemGroup>
+</Project>

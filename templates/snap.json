@@ -1,0 +1,8 @@
+{
+  "plugin": "{{PluginProject}}",
+  {{Scenario}}
+  // Settings of the plugin for every run, by name: { "SomeOption": "true" }
+  "options": {},
+  // "name": "window:part@WxH+action+action". snap windows lists the windows.
+  "shots": {}
+}

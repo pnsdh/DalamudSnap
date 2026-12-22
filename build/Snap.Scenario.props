@@ -1,0 +1,30 @@
+<!-- For a scenario project (templates/Snap.csproj). snap passes SnapHome, SnapPluginDir and SnapPluginAssembly. -->
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>8.0</SupportedOSPlatformVersion>
+    <!-- Its own name: "Snap", from the project file, is the tool itself. -->
+    <AssemblyName>SnapScenario</AssemblyName>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <NoWarn>$(NoWarn);CS1591;CA1416;MSB3277;CS1701;CS1702;NU1701</NoWarn>
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == ''">$(AppData)\XIVLauncherKR\addon\Hooks\dev</DALAMUD_HOME>
+    <PublicizeAll>false</PublicizeAll>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
+    <!-- The plugin's internals and privates, open to the scenario. -->
+    <Publicize Include="$(SnapPluginAssembly)" IncludeCompilerGeneratedMembers="false" IncludeVirtualMembers="false" />
+    <Reference Include="$(SnapPluginDir)\*.dll" Exclude="$(SnapPluginDir)\Dalamud*.dll;$(SnapPluginDir)\Lumina*.dll;$(SnapPluginDir)\FFXIVClientStructs.dll" Private="false" />
+    <Reference Include="$(SnapHome)\bin\snap.dll" Private="false" />
+    <Reference Include="$(DALAMUD_HOME)\Dalamud.dll;$(DALAMUD_HOME)\Dalamud.Common.dll;$(DALAMUD_HOME)\Dalamud.Bindings.ImGui.dll;$(DALAMUD_HOME)\Lumina.dll;$(DALAMUD_HOME)\Lumina.Excel.dll;$(DALAMUD_HOME)\FFXIVClientStructs.dll;$(DALAMUD_HOME)\Newtonsoft.Json.dll" Private="false" />
+    <Using Include="System.Numerics" />
+    <Using Include="Dalamud.Bindings.ImGui" />
+    <Using Include="DalamudSnap" />
+    <Using Include="DalamudSnap.Host" />
+  </ItemGroup>
+</Project>

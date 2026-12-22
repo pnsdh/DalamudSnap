@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Built by snap (DalamudSnap), which says where the plugin's build is. -->
+  <PropertyGroup>
+    <SnapHome Condition="'$(SnapHome)' == ''">{{SnapHome}}</SnapHome>
+  </PropertyGroup>
+  <Import Project="$(SnapHome)\build\Snap.Scenario.props" />
+</Project>

@@ -1,0 +1,11 @@
+{
+  "plugin": "../SamplePlugin/SamplePlugin.csproj",
+  "scenario": "Snap.csproj",
+  "useRealConfig": false,
+  "options": { "Greeting": "시나리오에서 온 인사" },
+  "shots": {
+    "greeting": "sound:three@420x360",
+    // The same window pressed: what one shot does must not be there in another.
+    "pressed": "sound@420x360+click:누르기"
+  }
+}

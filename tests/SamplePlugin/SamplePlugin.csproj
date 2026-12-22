@@ -1,0 +1,9 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <!-- What the tests draw: a plugin with a sound window, and one with every fault snap should notice. -->
+  <PropertyGroup>
+    <Version>1.0.0.0</Version>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <Use_DalamudPackager>false</Use_DalamudPackager>
+  </PropertyGroup>
+</Project>
