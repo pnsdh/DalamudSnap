@@ -43,5 +43,3 @@ Native game UI, values read from game memory, other plugins, hooks firing, backg
 Config and data are copies of the user's real ones, so pictures may hold character names. Keep them on this machine or in this conversation unless the user says otherwise.
 
 If snap itself is wrong or lacks something, its source is `{{SnapHome}}` with tests in `tests/`: fix it there, run `dotnet test tests/Snap.Tests`, and tell the user.
-
-That repository is public. Before pushing to it, read the whole diff and the commit message: no names or character names, no paths of this machine, nothing about other projects, and nothing of what the user said or decided. Examples use made-up words, and pictures from real plugins stay out. Comments say what the code does and why, nothing else.
